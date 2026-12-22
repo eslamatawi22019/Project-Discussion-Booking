@@ -1,0 +1,903 @@
+
+/* =====================================================
+   نظام حجز مواعيد مناقشة المشاريع النهائية
+   style.css
+
+   هون بننسق شكل الموقع من ناحية الألوان والأحجام
+   وترتيب العناصر، وكمان بنخليه مناسب للموبايل.
+
+   الأقسام:
+   1) المتغيرات والإعدادات العامة
+   2) الرأس وشريط المراحل
+   3) اللوحة الرئيسية والبطاقات وأزرار العودة
+   4) الفترات الزمنية وحالاتها
+   5) صفحة بيانات الطالب
+   6) صفحة نجاح الحجز
+   7) الرسالة المنبثقة والتذييل
+   8) التجاوب مع الشاشات المختلفة
+   ===================================================== */
+
+
+/* ---------- 1) المتغيرات والإعدادات العامة ---------- */
+
+/* هون عرّفت الألوان والأشياء المشتركة مرة وحدة
+   عشان أقدر أستخدمها في كل أجزاء التصميم بسهولة */
+:root {
+  --navy: #163a52;
+  --navy-line: #2bb3b0;
+  --teal: #0f7b80;
+  --teal-dark: #0b6166;
+  --teal-soft: #e3f3f3;
+  --bg: #eef2f4;
+  --panel: #ffffff;
+  --text: #1c2b36;
+  --muted: #6b7c88;
+  --border: #d5dde2;
+
+  /* ألوان المواعيد المتاحة */
+  --available-bg: #e6f6f1;
+  --available-border: #8fd1bd;
+  --available-text: #0b5a4a;
+
+  /* ألوان المواعيد المحجوزة */
+  --booked-bg: #fde8ea;
+  --booked-border: #f1a9b0;
+  --booked-text: #b3261e;
+
+  /* ألوان فترة الاستراحة */
+  --break-bg: #e5e9ec;
+  --break-text: #4a5a66;
+
+  /* لون رسائل الخطأ والنجاح */
+  --error: #b3261e;
+  --success: #1b7a4b;
+
+  /* حجم الزوايا الدائرية اللي بنستخدمه في العناصر */
+  --radius: 10px;
+}
+
+
+/* خليت حساب عرض وارتفاع العناصر يشمل الحشوة والحدود
+   عشان يسهل علينا ضبط أحجام العناصر */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* منع تكبير وتصغير الخط بشكل تلقائي على بعض الأجهزة */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+
+/* تنسيق الصفحة بشكل عام */
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  /* استخدمت Flex عشان أرتب محتوى الصفحة بشكل عمودي */
+  display: flex;
+  flex-direction: column;
+
+  background: var(--bg);
+  color: var(--text);
+
+  /* الخطوط المستخدمة في الموقع */
+  font-family: "Segoe UI", "Noto Naskh Arabic", Arial, sans-serif;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* شلت المسافات الافتراضية من العناوين والفقرات */
+h1, h2, h3, p {
+  margin: 0;
+}
+
+
+/* خليت الأزرار وحقول الإدخال تستخدم نفس خط الموقع */
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* خليت شكل مؤشر الماوس يتغير عند المرور فوق الزر */
+button {
+  cursor: pointer;
+}
+
+
+/* أي عنصر عليه hidden بنخفيه من الصفحة */
+[hidden] {
+  display: none !important;
+}
+
+
+/* وضحت العنصر لما المستخدم يوصل إله باستخدام لوحة المفاتيح */
+:focus-visible {
+  outline: 3px solid var(--navy-line);
+  outline-offset: 2px;
+}
+
+
+/* الحاوية اللي بتجمع محتوى الموقع */
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+
+  /* بتخلي المحتوى يتمدد ويأخذ المساحة المتاحة */
+  flex: 1;
+}
+
+
+/* ---------- 2) الرأس وشريط المراحل ---------- */
+
+/* تنسيق رأس الموقع */
+.app-header {
+  background: var(--navy);
+  border-bottom: 4px solid var(--navy-line);
+  color: #fff;
+}
+
+/* ترتيب الأيقونة والعنوان جنب بعض */
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* تنسيق الأيقونة الموجودة في الرأس */
+.header-icon {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+
+  /* خليت الأيقونة في منتصف الصندوق */
+  display: grid;
+  place-items: center;
+
+  /* عشان الأيقونة ما تنكمش */
+  flex-shrink: 0;
+}
+
+/* حجم عنوان الموقع */
+.header-text h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+/* تنسيق الوصف الموجود تحت العنوان */
+.header-text p {
+  font-size: 0.85rem;
+  color: #c4d4de;
+}
+
+
+/* شريط مراحل الحجز */
+.stepper {
+  display: grid;
+
+  /* قسمت الشريط لخمس أعمدة متساوية */
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+
+/* شكل أزرار المراحل */
+.step-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-weight: bold;
+
+  /* خليت تغيير اللون يصير بشكل ناعم */
+  transition: background 0.2s, border-color 0.2s;
+}
+
+
+/* شكل الرقم الموجود داخل كل مرحلة */
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e8edf0;
+  color: var(--muted);
+  font-size: 0.8rem;
+
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+
+/* تنسيق المرحلة اللي الطالب موجود فيها حاليًا */
+.step-tab.active {
+  background: var(--teal-soft);
+  border: 2px solid var(--teal);
+  color: var(--navy);
+}
+
+/* تغيير لون رقم المرحلة الحالية */
+.step-tab.active .step-num {
+  background: var(--teal);
+  color: #fff;
+}
+
+
+/* تنسيق المرحلة اللي الطالب خلصها */
+.step-tab.done {
+  color: var(--navy);
+}
+
+/* تغيير لون رقم المرحلة المكتملة */
+.step-tab.done .step-num {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+
+/* المراحل اللي لسه مش مسموح بالضغط عليها */
+.step-tab:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* ---------- 3) اللوحة الرئيسية والبطاقات وأزرار العودة ---------- */
+
+/* الصندوق الرئيسي اللي بتظهر داخله صفحات الحجز */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+
+/* تنسيق عناوين صفحات الحجز */
+.step-section h2 {
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+
+
+/* تنسيق الوصف الموجود تحت كل عنوان */
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+
+
+/* الخط الفاصل بين العنوان والمحتوى */
+.step-section hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 12px 0 18px;
+}
+
+
+/* ترتيب بطاقات المساقات والمحاضرين والأيام */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+
+/* الشكل العام للبطاقات */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+
+/* الشريط الصغير الموجود داخل البطاقة */
+.card-tag {
+  align-self: flex-start;
+  padding: 1px 10px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 0.75rem;
+  font-weight: bold;
+  direction: ltr;
+}
+
+
+/* عنوان البطاقة */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+
+/* المعلومات الإضافية داخل البطاقة */
+.card-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+
+/* تنسيق بطاقة اليوم بحيث يكون الكلام في المنتصف */
+.card.day-card {
+  align-items: center;
+  text-align: center;
+  padding: 24px 14px;
+  cursor: pointer;
+
+  /* تغيير شكل البطاقة عند مرور الماوس */
+  transition: border-color 0.2s, background 0.2s;
+}
+
+
+/* لما أمرر الماوس فوق بطاقة اليوم بتتغير ألوانها */
+.card.day-card:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+
+/* تنسيق التاريخ الموجود في بطاقة اليوم */
+.day-card .card-title {
+  font-size: 1.15rem;
+  direction: ltr;
+}
+
+/* اسم اليوم */
+.day-card .day-name {
+  font-weight: bold;
+  color: var(--navy);
+}
+
+/* عدد المواعيد المتاحة في اليوم */
+.day-card .day-count {
+  font-size: 0.85rem;
+  color: var(--teal);
+}
+
+
+/* تنسيق أزرار البطاقات وزر تأكيد الحجز */
+.btn-card,
+.btn-primary {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: bold;
+
+  transition: background 0.2s;
+}
+
+
+/* تغيير لون الأزرار عند مرور الماوس عليها */
+.btn-card:hover,
+.btn-primary:hover {
+  background: var(--teal-dark);
+}
+
+
+/* تعديل حجم زر تأكيد الحجز */
+.btn-primary {
+  padding: 10px 28px;
+}
+
+
+/* زر يكون عرضه على قد الكلام بدل عرض كامل */
+.btn-inline {
+  width: auto;
+}
+
+
+/* تنسيق أزرار الرجوع للصفحات السابقة */
+.back-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 9px 22px;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  color: var(--teal-dark);
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-decoration: none;
+
+  transition: background 0.2s;
+}
+
+
+/* تغيير لون زر الرجوع عند مرور الماوس */
+.back-link:hover {
+  background: #cfe9e9;
+}
+
+
+/* ---------- 4) الفترات الزمنية وحالاتها ---------- */
+
+/* الصندوق اللي بجمع الفترات الزمنية */
+.slots-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: #fff;
+}
+
+
+/* ترتيب عنوان الفترات والملاحظة الموجودة بجانبه */
+.slots-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+
+/* عنوان الفترات الزمنية */
+.slots-head h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+
+/* الملاحظة اللي بتوضح عدد المواعيد المتاحة */
+.slots-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
+/* ترتيب المواعيد داخل شبكة */
+.slots-grid {
+  display: grid;
+
+  /* الأعمدة بتتوزع حسب المساحة المتوفرة */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+  gap: 8px;
+}
+
+
+/* الشكل العام لكل فترة زمنية */
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 7px 4px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 0.85rem;
+  line-height: 1.35;
+
+  transition: background 0.15s, color 0.15s;
+}
+
+
+/* تنسيق وقت الموعد */
+.slot .slot-time {
+  font-weight: bold;
+  direction: ltr;
+}
+
+
+/* تنسيق حالة الموعد، مثل متاح أو محجوز */
+.slot .slot-state {
+  font-size: 0.7rem;
+}
+
+
+/* لون الفترة المتاحة */
+.slot.available {
+  background: var(--available-bg);
+  border-color: var(--available-border);
+  color: var(--available-text);
+}
+
+
+/* تغيير لون الفترة المتاحة عند المرور عليها */
+.slot.available:hover {
+  background: #d3efe6;
+}
+
+
+/* لون الفترة المحجوزة */
+.slot.booked {
+  background: var(--booked-bg);
+  border-color: var(--booked-border);
+  color: var(--booked-text);
+
+  /* بعطي إشارة إن الفترة مش قابلة للضغط */
+  cursor: not-allowed;
+}
+
+
+/* لون الفترة اللي اختارها الطالب */
+.slot.selected {
+  background: var(--teal);
+  border-color: var(--teal-dark);
+  color: #fff;
+}
+
+
+/* شريط الاستراحة، خليته يمتد على عرض الشبكة كامل */
+.slot-break {
+  grid-column: 1 / -1;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--break-bg);
+  border: 1px solid var(--border);
+  color: var(--break-text);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+
+/* دليل الألوان الموجود تحت المواعيد */
+.legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
+/* ترتيب كل لون مع النص اللي بيوضحه */
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+/* الشكل العام للمربعات الصغيرة في دليل الألوان */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+
+/* لون كل حالة من حالات المواعيد */
+.dot-available {
+  background: var(--available-bg);
+  border-color: var(--available-border);
+}
+
+.dot-booked {
+  background: var(--booked-bg);
+  border-color: var(--booked-border);
+}
+
+.dot-break {
+  background: var(--break-bg);
+  border-color: var(--border);
+}
+
+
+/* ---------- 5) صفحة بيانات الطالب ---------- */
+
+
+/* صندوق الملخص اللي بعرض اختيارات الطالب
+   وبنستخدمه كمان في صفحة نجاح الحجز */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #cfe6e4;
+  border-radius: var(--radius);
+  background: #eef7f6;
+  text-align: right;
+}
+
+
+/* ترتيب كل سطر من معلومات الملخص */
+.summary-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+
+/* تمييز العناوين داخل الملخص */
+.summary-row strong {
+  color: var(--navy);
+}
+
+
+/* خليت النصوص الإنجليزية تظهر باتجاهها الصحيح */
+.summary-row .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+
+/* ترتيب حقول نموذج بيانات الطالب بشكل عمودي */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* كل حقل مع اسمه ورسالة الخطأ الخاصة فيه */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+/* تنسيق أسماء الحقول */
+.field label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+
+/* تنسيق كلمة إلزامي الموجودة بجانب اسم الحقل */
+.field label small {
+  font-weight: normal;
+  color: var(--muted);
+}
+
+
+/* الشكل العام لمربعات إدخال البيانات */
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+
+/* تغيير لون إطار الحقل لما الطالب يضغط عليه */
+.field input:focus {
+  border-color: var(--teal);
+}
+
+
+/* إذا كانت البيانات غير صحيحة بنغير شكل الحقل */
+.field input.invalid {
+  border-color: var(--error);
+  background: #fff6f6;
+}
+
+
+/* المكان اللي بتظهر فيه رسائل الخطأ تحت الحقول */
+.error-msg {
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+
+/* ترتيب زر الرجوع وزر تأكيد الحجز جنب بعض */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+
+/* شلت المسافة العلوية من زر الرجوع داخل النموذج */
+.form-actions .back-link {
+  margin-top: 0;
+}
+
+
+/* خليت زر التأكيد ياخذ عرض مناسب بدل عرض كامل */
+.form-actions .btn-primary {
+  width: auto;
+}
+
+
+/* ---------- 6) صفحة نجاح الحجز ---------- */
+
+/* خليت محتوى صفحة النجاح في المنتصف */
+.success-box {
+  text-align: center;
+}
+
+
+/* تصميم الدائرة اللي بداخلها علامة الصح */
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 8px auto 14px;
+  border-radius: 50%;
+  background: #dff3ea;
+  color: var(--success);
+
+  /* توسيط علامة الصح داخل الدائرة */
+  display: grid;
+  place-items: center;
+}
+
+
+/* تنسيق عنوان نجاح الحجز */
+.success-box h2 {
+  font-size: 1.6rem;
+  color: var(--success);
+}
+
+
+/* مسافة بين وصف النجاح وباقي المحتوى */
+.success-box .subtitle {
+  margin-bottom: 18px;
+}
+
+
+/* ---------- 7) الرسالة المنبثقة والتذييل ---------- */
+
+/* تنسيق الرسالة اللي بتظهر للمستخدم عند نجاح أو فشل العملية */
+.toast {
+  position: fixed;
+
+  /* مكان الرسالة أعلى الشاشة وفي المنتصف */
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* خليت الرسالة تظهر فوق باقي العناصر */
+  z-index: 100;
+
+  max-width: 92%;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: bold;
+
+  /* ظل خفيف للرسالة */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* لون رسالة النجاح */
+.toast.success {
+  background: var(--success);
+}
+
+/* لون رسالة الخطأ */
+.toast.error {
+  background: var(--error);
+}
+
+
+/* تنسيق الجزء الموجود أسفل الموقع */
+.app-footer {
+  padding: 14px 16px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+
+/* تمييز اسم الطالبة في أسفل الصفحة */
+.footer-student {
+  margin-top: 6px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+
+/* ---------- 8) التجاوب مع الشاشات المختلفة ---------- */
+
+/* هاي الإعدادات بتشتغل لما يكون عرض الشاشة 700 بكسل أو أقل */
+@media (max-width: 700px) {
+
+  /* قللت المسافة بين مراحل الحجز */
+  .stepper {
+    gap: 6px;
+  }
+
+  /* خليت أزرار المراحل مرتبة بشكل عمودي
+     عشان تناسب الشاشات الصغيرة */
+  .step-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 2px;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+}
+
+
+/* إعدادات إضافية للشاشات الأصغر من 560 بكسل */
+@media (max-width: 560px) {
+
+  /* قللت المسافات حول المحتوى */
+  .container {
+    padding: 10px;
+  }
+
+  /* قللت الحشوة داخل اللوحة الرئيسية */
+  .panel {
+    padding: 14px;
+  }
+
+  /* صغرت عنوان الموقع */
+  .header-text h1 {
+    font-size: 1.2rem;
+  }
+
+  /* خليت البطاقات تظهر تحت بعضها بدل عمودين */
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* خليت المواعيد تظهر بعمودين على الموبايل */
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* خليت دليل الألوان في المنتصف */
+  .legend {
+    justify-content: center;
+  }
+
+  /* خليت أزرار النموذج تظهر تحت بعضها على الجوال */
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  /* خليت كل زر ياخذ عرض الشاشة */
+  .form-actions .back-link,
+  .form-actions .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
+/* إذا المستخدم مفعّل خيار تقليل الحركة بجهازه
+   بنوقف الانتقالات والحركات عشان تكون الصفحة أريح إله */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

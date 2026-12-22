@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <!-- عشان المتصفح يعرف إننا بنستخدم HTML5 -->
+    <meta charset="UTF-8">
+
+    <!-- عشان الصفحة تظهر بشكل مناسب على الموبايل والشاشات المختلفة -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- عنوان المشروع اللي بظهر فوق في تبويب المتصفح -->
+    <title>مناقشة المشاريع النهائية - حجز موعد</title>
+
+    <!-- ربطنا ملف CSS عشان نتحكم بتصميم وألوان الصفحة -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================== رأس الموقع ==================== -->
+    <!-- هون حطينا اسم النظام والوصف الموجود تحته -->
+    <header class="app-header">
+
+        <div class="header-inner">
+
+            <!-- أيقونة بسيطة بتعطي شكل جمالي للرأس -->
+            <div class="header-icon" aria-hidden="true">
+
+                <!-- رسمنا الأيقونة باستخدام SVG بدل ما نستخدم صورة خارجية -->
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                    <circle cx="6" cy="6" r="1.6"/>
+                    <circle cx="12" cy="6" r="1.6"/>
+                    <circle cx="18" cy="6" r="1.6"/>
+                    <circle cx="6" cy="12" r="1.6"/>
+                    <circle cx="12" cy="12" r="1.6"/>
+                    <circle cx="18" cy="12" r="1.6"/>
+                    <circle cx="6" cy="18" r="1.6"/>
+                    <circle cx="12" cy="18" r="1.6"/>
+                    <circle cx="18" cy="18" r="1.6"/>
+                </svg>
+            </div>
+
+            <!-- عنوان النظام والجملة التعريفية -->
+            <div class="header-text">
+                <h1>مناقشة المشاريع النهائية</h1>
+                <p>احجز موعد مناقشة مشروعك مع محاضر المساق.</p>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- الحاوية الرئيسية اللي بتجمع محتوى الموقع -->
+    <div class="container">
+
+
+        <!-- ==================== شريط مراحل الحجز ==================== -->
+        <!-- قسمت عملية الحجز لمراحل عشان الطالب يعرف وين وصل -->
+        <nav class="stepper" id="stepper" aria-label="مراحل الحجز">
+
+            <!-- كل زر بيمثل مرحلة من مراحل الحجز -->
+            <!-- data-step بتحدد رقم المرحلة اللي الزر تابع إلها -->
+
+            <button type="button" class="step-tab" data-step="1">
+                <span class="step-num">1</span> المساق
+            </button>
+
+            <button type="button" class="step-tab" data-step="2">
+                <span class="step-num">2</span> المحاضر
+            </button>
+
+            <button type="button" class="step-tab" data-step="3">
+                <span class="step-num">3</span> اليوم
+            </button>
+
+            <button type="button" class="step-tab" data-step="4">
+                <span class="step-num">4</span> الموعد
+            </button>
+
+            <button type="button" class="step-tab" data-step="5">
+                <span class="step-num">5</span> بيانات الطالب
+            </button>
+
+        </nav>
+
+
+        <!-- ==================== محتوى صفحات الحجز ==================== -->
+        <!-- استخدمنا main عشان نحدد المحتوى الرئيسي للموقع -->
+        <main class="panel">
+
+
+            <!-- ===== الصفحة الأولى: اختيار المساق ===== -->
+            <section id="step-course" class="step-section"
+                     aria-labelledby="title-course">
+
+                <h2 id="title-course">اختر المساق</h2>
+
+                <p class="subtitle">
+                    المساقات المتاحة لمناقشة المشاريع النهائية.
+                </p>
+
+                <hr>
+
+                <!-- هون JavaScript بعرض المساقات الموجودة في مصفوفة المساقات -->
+                <div id="courses-list" class="cards-grid"></div>
+
+            </section>
+
+
+            <!-- ===== الصفحة الثانية: اختيار المحاضر ===== -->
+            <!-- hidden معناها الصفحة مخفية بالبداية -->
+            <section id="step-lecturer" class="step-section"
+                     aria-labelledby="title-lecturer" hidden>
+
+                <h2 id="title-lecturer">اختر المحاضر</h2>
+
+                <!-- JavaScript بعرض اسم المساق أو المعلومات المناسبة هون -->
+                <p class="subtitle" id="lecturer-subtitle"></p>
+
+                <hr>
+
+                <!-- هون رح تظهر بطاقات المحاضرين حسب المساق اللي اختاره الطالب -->
+                <div id="lecturers-list" class="cards-grid"></div>
+
+                <!-- زر برجع الطالب لصفحة اختيار المساق -->
+                <button type="button" class="back-link" id="back-to-courses">
+                    العودة إلى المساقات
+                </button>
+
+            </section>
+
+
+            <!-- ===== الصفحة الثالثة: اختيار يوم المناقشة ===== -->
+            <section id="step-day" class="step-section"
+                     aria-labelledby="title-day" hidden>
+
+                <h2 id="title-day">اختر يوم المناقشة</h2>
+
+                <!-- JavaScript بعرض اسم المحاضر أو تفاصيل الاختيار السابق -->
+                <p class="subtitle" id="day-subtitle"></p>
+
+                <hr>
+
+                <!-- هون رح تظهر الأيام المتاحة للمحاضر -->
+                <div id="days-list" class="cards-grid"></div>
+
+                <!-- زر للرجوع لاختيار المحاضر -->
+                <button type="button" class="back-link" id="back-to-lecturers">
+                    العودة إلى المحاضرين
+                </button>
+
+            </section>
+
+
+            <!-- ===== الصفحة الرابعة: اختيار الموعد ===== -->
+            <section id="step-slot" class="step-section"
+                     aria-labelledby="title-slot" hidden>
+
+                <h2 id="title-slot">اختر موعد المناقشة</h2>
+
+                <!-- بعرض تفاصيل اليوم والمحاضر المختارين -->
+                <p class="subtitle" id="slot-subtitle"></p>
+
+                <hr>
+
+
+                <!-- صندوق الفترات الزمنية -->
+                <div class="slots-box">
+
+                    <div class="slots-head">
+
+                        <h3>الفترات الزمنية</h3>
+
+                        <!-- بعرض ملاحظة عن عدد المواعيد المتاحة -->
+                        <span class="slots-note" id="slots-note"></span>
+
+                    </div>
+
+                    <!-- JavaScript بضيف هون الفترات الزمنية بشكل تلقائي -->
+                    <div id="slots-grid" class="slots-grid"></div>
+
+
+                    <!-- دليل الألوان عشان الطالب يميز حالة كل فترة -->
+                    <ul class="legend" aria-label="دليل الألوان">
+
+                        <!-- اللون الأول للفترات المتاحة -->
+                        <li>
+                            <span class="dot dot-available"></span>
+                            متاح
+                        </li>
+
+                        <!-- اللون الثاني للفترات المحجوزة -->
+                        <li>
+                            <span class="dot dot-booked"></span>
+                            محجوز
+                        </li>
+
+                        <!-- اللون الثالث لفترة الاستراحة -->
+                        <li>
+                            <span class="dot dot-break"></span>
+                            استراحة
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- زر للرجوع واختيار يوم ثاني -->
+                <button type="button" class="back-link" id="back-to-days">
+                    العودة إلى الأيام
+                </button>
+
+            </section>
+
+
+            <!-- ===== الصفحة الخامسة: إدخال بيانات الطالب ===== -->
+            <section id="step-student" class="step-section"
+                     aria-labelledby="title-student" hidden>
+
+                <h2 id="title-student">بيانات الطالب</h2>
+
+                <p class="subtitle">
+                    أدخل بياناتك لإتمام عملية الحجز.
+                </p>
+
+                <hr>
+
+
+                <!-- هون بنعرض ملخص اختيارات الطالب السابقة -->
+                <div class="summary" id="booking-summary"></div>
+
+
+                <!-- نموذج إدخال بيانات الطالب -->
+                <!-- novalidate عشان نتحكم بالتحقق من البيانات باستخدام JavaScript -->
+                <form id="booking-form" class="booking-form" novalidate>
+
+
+                    <!-- حقل الاسم الكامل -->
+                    <div class="field">
+
+                        <label for="studentName">
+                            الاسم الكامل <small>(إلزامي)</small>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            name="studentName"
+                            required
+                            minlength="3"
+                            maxlength="100"
+                            pattern="[\u0621-\u064A\u064B-\u0652A-Za-z\s]+"
+                            placeholder="أحمد محمد علي"
+                            autocomplete="name"
+                        >
+
+                        <!-- هون بتظهر رسالة الخطأ إذا الاسم مش صحيح -->
+                        <span class="error-msg" id="error-studentName" role="alert"></span>
+
+                    </div>
+
+
+                    <!-- حقل الرقم الجامعي -->
+                    <div class="field">
+
+                        <label for="studentId">
+                            الرقم الجامعي <small>(إلزامي)</small>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            name="studentId"
+                            required
+                            inputmode="numeric"
+                            minlength="8"
+                            maxlength="8"
+                            pattern="[0-9]{8}"
+                            placeholder="20260001"
+                            dir="ltr"
+                        >
+
+                        <!-- هون بتظهر رسالة الخطأ الخاصة بالرقم الجامعي -->
+                        <span class="error-msg" id="error-studentId" role="alert"></span>
+
+                    </div>
+
+
+                    <!-- حقل البريد الإلكتروني -->
+                    <div class="field">
+
+                        <label for="email">
+                            البريد الإلكتروني <small>(إلزامي)</small>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            maxlength="100"
+                            placeholder="student@example.com"
+                            dir="ltr"
+                            autocomplete="email"
+                        >
+
+                        <!-- هون بتظهر رسالة الخطأ إذا البريد مش صحيح -->
+                        <span class="error-msg" id="error-email" role="alert"></span>
+
+                    </div>
+
+
+                    <!-- حقل عنوان المشروع -->
+                    <div class="field">
+
+                        <label for="projectTitle">
+                            عنوان المشروع <small>(إلزامي)</small>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectTitle"
+                            name="projectTitle"
+                            required
+                            minlength="5"
+                            maxlength="100"
+                            placeholder="نظام إدارة المكتبة"
+                        >
+
+                        <!-- هون بتظهر رسالة الخطأ الخاصة بعنوان المشروع -->
+                        <span class="error-msg" id="error-projectTitle" role="alert"></span>
+
+                    </div>
+
+
+                    <!-- أزرار النموذج -->
+                    <div class="form-actions">
+
+                        <!-- الرجوع لصفحة اختيار الموعد -->
+                        <button type="button" class="back-link" id="back-to-slots">
+                            العودة إلى المواعيد
+                        </button>
+
+                        <!-- عند الضغط عليه بنفذ JavaScript عملية التحقق والحجز -->
+                        <button type="submit" class="btn-primary" id="confirm-btn">
+                            تأكيد الحجز
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ===== الصفحة السادسة: تأكيد نجاح الحجز ===== -->
+            <section id="step-success" class="step-section success-box"
+                     aria-labelledby="title-success" hidden>
+
+
+                <!-- أيقونة علامة الصح اللي بتظهر بعد نجاح الحجز -->
+                <div class="success-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24" width="40" height="40"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2.4" stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M5 12.5l4.5 4.5L19 7.5"/>
+
+                    </svg>
+
+                </div>
+
+
+                <h2 id="title-success">تم الحجز بنجاح!</h2>
+
+                <p class="subtitle">
+                    تم تسجيل موعد مناقشة مشروعك بنجاح.
+                </p>
+
+
+                <!-- JavaScript بعرض تفاصيل الحجز اللي تم تأكيده -->
+                <div class="summary" id="success-summary"></div>
+
+
+                <!-- زر بسمح للطالب يبدأ عملية حجز جديدة -->
+                <button type="button" class="btn-primary btn-inline"
+                        id="new-booking-btn">
+                    حجز موعد آخر
+                </button>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================== الرسائل المنبثقة ==================== -->
+    <!-- بنستخدم هذا العنصر لعرض رسائل مثل التنبيه أو الخطأ -->
+    <div id="toast" class="toast"
+         role="status" aria-live="polite" hidden></div>
+
+
+    <!-- ==================== تذييل الموقع ==================== -->
+    <!-- معلومات بسيطة بتظهر أسفل الصفحة -->
+    <footer class="app-footer">
+
+        <p>نظام حجز مواعيد مناقشة المشاريع النهائية</p>
+
+        <p>قسم نظم المعلومات الإدارية - جامعة الأقصى</p>
+
+        <p class="footer-student">الطالبة اسلام العطوي</p>
+
+    </footer>
+
+
+    <!-- ربطنا ملف JavaScript عشان نشغل وظائف الحجز والتفاعل -->
+    <script src="script.js"></script>
+
+</body>
+</html>
